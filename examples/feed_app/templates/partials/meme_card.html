@@ -1,0 +1,5 @@
+<article class="meme-card" data-id="{{ meme.id }}">
+  <h2>{{ meme.title }}</h2>
+  <p class="by">by <span class="author">{{ meme.author }}</span></p>
+  {% include "partials/like_button.html" %}
+</article>

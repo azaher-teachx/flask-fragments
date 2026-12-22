@@ -1,0 +1,7 @@
+{% set flashed = get_flashed_messages(with_categories=true) %}
+{% for category, message in flashed %}
+  <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+{% endfor %}
+{% if code is defined and code and not flashed %}
+  <div class="flash flash-error" role="alert">{{ name }}: {{ message }}</div>
+{% endif %}

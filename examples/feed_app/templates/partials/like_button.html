@@ -1,0 +1,12 @@
+<form class="like-form" method="post" action="{{ url_for('like') }}"
+      data-fx-post="{{ url_for('like') }}"
+      data-fx-target="this"
+      data-fx-swap="replace"
+      data-fx-disable>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="id" value="{{ meme.id }}">
+  <button type="submit" class="like-btn{% if meme.liked %} is-liked{% endif %}"
+          aria-pressed="{{ 'true' if meme.liked else 'false' }}">
+    {{ meme.likes }} likes
+  </button>
+</form>

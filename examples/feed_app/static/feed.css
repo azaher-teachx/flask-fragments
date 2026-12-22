@@ -1,0 +1,73 @@
+:root {
+  color: #1c1915;
+  background: #f4f1ea;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 40rem;
+  padding: 1.25rem;
+}
+
+.site-header,
+footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tally {
+  margin: 0;
+}
+
+.meme-card {
+  min-height: 180px;
+  margin: 0.75rem 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid #d9d1c3;
+}
+
+.like-btn.is-liked {
+  background: #9f2d20;
+  color: #fff;
+}
+
+.flash {
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  background: #fff4d6;
+}
+
+.flash-error {
+  background: #f8d4ce;
+}
+
+.author.styled {
+  font-weight: 700;
+}
+
+.load-more {
+  display: block;
+  margin: 1rem 0 2rem;
+}
+
+#spinner {
+  display: none;
+}
+
+#spinner.fx-loading {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+}

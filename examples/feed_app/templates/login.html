@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block body %}
+  <form class="login" method="post" action="{{ url_for('login') }}">
+    <h1>Log in</h1>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="Ada" required>
+    <button type="submit">Log in</button>
+  </form>
+{% endblock %}

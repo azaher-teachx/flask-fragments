@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flask-fragments"
+dynamic = ["version"]
+description = "Server-rendered HTML fragment updates for Flask, with a tiny vanilla JavaScript client."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "azaher-teachx" }]
+keywords = ["flask", "fragments", "jinja2", "html", "progressive-enhancement"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Web Environment",
+  "Framework :: Flask",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: JavaScript",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+  "Typing :: Typed",
+]
+dependencies = [
+  "flask>=3.0",
+  "jinja2-fragments>=1.9",
+]
+
+[project.optional-dependencies]
+wtf = ["flask-wtf>=1.2"]
+dev = [
+  "flask-login>=0.6",
+  "flask-wtf>=1.2",
+  "playwright>=1.49",
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/azaher-teachx/flask-fragments"
+Documentation = "https://github.com/azaher-teachx/flask-fragments/tree/main/docs"
+Changelog = "https://github.com/azaher-teachx/flask-fragments/blob/main/CHANGELOG.md"
+Source = "https://github.com/azaher-teachx/flask-fragments"
+
+[tool.hatch.version]
+path = "src/flask_fragments/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flask_fragments"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/flask_fragments/static/fx.js" = "flask_fragments/static/fx.js"
+"src/flask_fragments/static/fx.min.js" = "flask_fragments/static/fx.min.js"
+"src/flask_fragments/py.typed" = "flask_fragments/py.typed"
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/flask_fragments",
+  "tests",
+  "docs",
+  "examples",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
+"examples/**" = ["E501"]

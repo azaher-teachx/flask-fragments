@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Protocol lab{% endblock %}
+{% block body %}
+  <h1>Protocol lab</h1>
+  <p>These controls exercise the client: script stripping, confirm, aborts, and errors.</p>
+
+  <button id="script-btn" type="button"
+          data-fx-get="{{ url_for('lab_script') }}"
+          data-fx-target="#script-out"
+          data-fx-swap="inner">Insert HTML</button>
+  <div id="script-out"></div>
+
+  <button id="confirm-btn" type="button"
+          data-fx-get="{{ url_for('lab_ping', n=1) }}"
+          data-fx-target="#confirm-out"
+          data-fx-swap="inner"
+          data-fx-confirm="Send the ping?">Ping with confirm</button>
+  <div id="confirm-out"></div>
+
+  <button id="cross-btn" type="button"
+          data-fx-get="https://example.com/"
+          data-fx-target="#confirm-out">Cross-origin</button>
+
+  <p id="spinner" aria-hidden="true">Loading</p>
+  <button id="ping-slow" type="button"
+          data-fx-get="{{ url_for('lab_ping', n='slow', delay=1) }}"
+          data-fx-target="#ping-out"
+          data-fx-swap="inner"
+          data-fx-indicator="#spinner">Slow ping</button>
+  <form id="slow-a" method="get" action="{{ url_for('lab_ping') }}"
+        data-fx-get="{{ url_for('lab_ping', n=1, delay=0.8) }}"
+        data-fx-target="#ping-out"
+        data-fx-swap="inner">
+    <button type="submit" id="ping-a">Ping A</button>
+  </form>
+  <form id="slow-b" method="get" action="{{ url_for('lab_ping') }}"
+        data-fx-get="{{ url_for('lab_ping', n=2) }}"
+        data-fx-target="#ping-out"
+        data-fx-swap="inner">
+    <button type="submit" id="ping-b">Ping B</button>
+  </form>
+  <div id="ping-out"></div>
+
+  <div id="load-out"></div>
+  <span hidden
+        data-fx-get="{{ url_for('lab_ping', n='load') }}"
+        data-fx-trigger="load"
+        data-fx-target="#load-out"
+        data-fx-swap="inner"></span>
+
+  <form method="post" action="{{ url_for('like') }}"
+        data-fx-post="{{ url_for('like') }}"
+        data-fx-target="#missing-out"
+        data-fx-swap="inner">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="99999">
+    <button id="missing-like" type="submit">Like missing meme</button>
+  </form>
+  <div id="missing-out"></div>
+{% endblock %}
